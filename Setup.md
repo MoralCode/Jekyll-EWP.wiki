@@ -23,25 +23,29 @@ If you are just testing your site locally, you may find it useful to create a sc
 #!/bin/bash
 
 export EWP_PRIVKEY_PASS="PASSWORD HERE"
-export EWP_PAYPAL_PUBCERT="-----BEGIN CERTIFICATE-----
-MIIDoTCCAw...GiP0PpK48cdF
------END CERTIFICATE-----
-"
-export EWP_PUBCERT="-----BEGIN CERTIFICATE-----
-MIICrjCCAhegAw...NdQDV1qRk0MSRkR
------END CERTIFICATE-----
-"
-export EWP_PRIVKEY="-----BEGIN RSA PRIVATE KEY-----
-MIICXgIBA...TsIpfTMw==
------END RSA PRIVATE KEY-----
-"
+export EWP_PAYPAL_PUBCERT="-----BEGIN CERTIFICATE-----\nMIIDoTCCAw...GiP0PpK48cdF\n-----END CERTIFICATE-----\n"
+export EWP_PUBCERT="-----BEGIN CERTIFICATE-----\nMIICrjCCAhegAw...NdQDV1qRk0MSRkR\n-----END CERTIFICATE-----\n"
+export EWP_PRIVKEY="-----BEGIN RSA PRIVATE KEY-----\nMIICXgIBA...TsIpfTMw==\n-----END RSA PRIVATE KEY-----\n"
+
 # whatever command you need to run your jekyll site
 bundle exec jekyll serve
 ```
+**DO NOT EVER** commit this script to your repository or upload it to your site in any way that would allow it to be downloaded or seen by anyone but you. **ANYONE WITH ACCESS TO THIS SCRIPT WILL BE ABLE TO MODIFY YOUR BUTTON CODE**
 
-**Pay attention to the newlines**. Every private key and certificate needs three newlines in it, one after `-----BEGIN -----`, one after the key contents itself, and one after `-----END -----`. If not done correctly, this step can cause the plugin to prevent your site from building and throw a `nested asn1 error`. See [here](https://stackoverflow.com/a/26819868) for more information 
 
-also, **DO NOT EVER** commit this script to your repository or upload it to your site in any way that would allow it to be downloaded or seen by anyone but you. **ANYONE WITH ACCESS TO THIS SCRIPT WILL BE ABLE TO MODIFY YOUR BUTTON CODE**
+If you are deploying to a web host that provides options for environment variables, such as Netlify, then you will need to configure the environment variables as shown below (not all environment variables are shown):
+
+![Netlify Environment Variable settings](https://i.imgur.com/Duf4rtm.png)
+
+
+**Pay attention to the newlines**. Every private key and certificate needs three newlines in it:
+* after `-----BEGIN -----`
+* after the key itself
+* after `-----END -----`
+
+Because a lot of web hosts will only give you a single-line box for environment variables, you will need to edit your certificate file to make everything fit on one line and add `\n`'s in the three places indicated. If not done correctly, this step can cause the plugin to prevent your site from building and throw a `nested asn1 error`. See [here](https://stackoverflow.com/a/26819868) for more information.
+
+
 
 
 4. Add the following options to your `_config.yml`:
